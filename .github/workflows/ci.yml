@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificacoes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Documentos obrigatorios existem
+        run: |
+          set -eu
+          for f in README.md docs/registro-riscos.md; do
+            if [ ! -s "$f" ]; then
+              echo "::error file=$f::Arquivo obrigatorio ausente ou vazio: $f"
+              exit 1
+            fi
+          done
+          echo "README.md e docs/registro-riscos.md presentes."
+
+      - name: README contem a regra "Nunca contra terceiros"
+        run: |
+          if ! grep -qF "Nunca contra terceiros" README.md; then
+            echo "::error file=README.md::Frase obrigatoria 'Nunca contra terceiros' nao encontrada."
+            exit 1
+          fi
+          echo "Regra encontrada no README."
+
+      - name: Nenhum arquivo .env, .key ou .pem versionado
+        run: |
+          proibidos=$(git ls-files | grep -E '(^|/)\.env$|\.key$|\.pem$' || true)
+          if [ -n "$proibidos" ]; then
+            echo "::error::Arquivos de segredo versionados:"
+            echo "$proibidos"
+            exit 1
+          fi
+          echo "Nenhum arquivo .env, .key ou .pem versionado."
