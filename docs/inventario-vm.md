@@ -1,6 +1,6 @@
 # Inventário da VM vítima
 
-Documento de planejamento. Só o KVM no Dell foi instalado (ver seção 6). A VM ainda
+Documento de planejamento. Só o KVM no Dell foi instalado (seção 6) e a rede isolada foi aplicada (seção 8). A VM ainda
 **não** foi criada e o Ubuntu Server ainda **não** foi instalado nela.
 
 ## 1. Para que serve a VM vítima
@@ -59,6 +59,23 @@ Papel de cada peça:
 **Ainda não existe:** a VM vítima não foi criada e o Ubuntu Server não foi instalado nela.
 SSH e agente do Wazuh também continuam planejados.
 
-## 7. Próxima fatia
+## 7. ISO e definição da rede (feito em 19/12/2026)
 
-Baixar a ISO oficial do Ubuntu Server LTS e criar a VM na rede isolada.
+- **ISO:** Ubuntu Server 26.04.1 LTS, baixada da fonte oficial em `~/isos` e verificada
+  com `sha256sum` (resultado OK) em 19/12/2026.
+- **Rede isolada:** a definição foi criada em [infra/rede-lab-isolada.xml](../infra/rede-lab-isolada.xml)
+  (rede `lab-isolada`, bridge `virbr-lab`, Dell em 192.168.100.1, sem elemento forward e sem DHCP).
+  Foi aplicada no libvirt em 19/12/2026 (ver seção 8).
+
+**Ainda não existe:** a VM não foi criada.
+
+## 8. Rede aplicada no libvirt (feito em 19/12/2026)
+
+- A rede `lab-isolada` foi aplicada com `virsh net-define` e `virsh net-start`, e está ativa.
+- O auto-iniciar ficou **desligado de propósito**: o lab só liga manualmente.
+
+**Ainda não existe:** a VM vítima não foi criada.
+
+## 9. Próxima fatia
+
+Criar a VM vítima na rede `lab-isolada` e instalar o Ubuntu Server.

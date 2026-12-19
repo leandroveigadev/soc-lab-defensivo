@@ -1,0 +1,18 @@
+<!--
+  Rede isolada do laboratorio (definicao do libvirt).
+
+  Para que serve: e a rede virtual onde ficam o Dell (host) e a VM vitima.
+  Tudo que o laboratorio simula acontece so dentro dela.
+
+  Regra de isolamento: esta rede NAO tem o elemento "forward". Sem ele, o libvirt
+  nao faz NAT nem roteamento, entao a VM nao alcanca a internet nem a rede de casa.
+  Nao adicione "forward" nem DHCP. A VM usa IP fixo 192.168.100.10, configurado
+  nela durante a instalacao.
+
+  Estado: apenas definida neste arquivo, ainda NAO aplicada no libvirt.
+-->
+<network>
+  <name>lab-isolada</name>
+  <bridge name='virbr-lab' stp='on' delay='0'/>
+  <ip address='192.168.100.1' netmask='255.255.255.0'/>
+</network>
