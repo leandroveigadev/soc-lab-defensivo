@@ -61,8 +61,8 @@ flowchart LR
 
 ## 6. Decisões em aberto
 
-- [ ] Sistema operacional da VM vítima: pendente.
-- [ ] Faixa de IP da rede do lab: pendente.
+- [x] Sistema operacional da VM vítima: Ubuntu Server LTS (só terminal).
+- [x] Faixa de IP da rede do lab: 192.168.100.0/24 (Dell em 192.168.100.1, VM em 192.168.100.10).
 
 ## 7. Próxima fatia
 
