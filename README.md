@@ -61,7 +61,7 @@ O que **existe** hoje no repositório:
 
 O que é **plano** (ainda não existe):
 
-- [ ] Topologia da rede isolada documentada
+- [x] Topologia da rede isolada documentada
 - [ ] Inventário de ativos (VMs, sistemas, versões)
 - [ ] VM alvo e VM de monitoramento configuradas
 - [ ] Coleta centralizada de logs (ferramenta a definir)
