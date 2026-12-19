@@ -1,7 +1,8 @@
 # Inventário da VM vítima
 
-Documento de planejamento. Só o KVM no Dell foi instalado (seção 6) e a rede isolada foi aplicada (seção 8). A VM ainda
-**não** foi criada e o Ubuntu Server ainda **não** foi instalado nela.
+Documento de inventário. Já existem: KVM no Dell (seção 6), rede isolada aplicada
+(seção 8) e a VM vítima criada, com Ubuntu Server e OpenSSH instalados (seção 9).
+O agente do Wazuh e o próprio Wazuh **ainda não** foram instalados.
 
 ## 1. Para que serve a VM vítima
 
@@ -19,14 +20,14 @@ Documento de planejamento. Só o KVM no Dell foi instalado (seção 6) e a rede 
 | Disco                   | Arquivo comum no SSD, de até 20 GB, que cresce conforme o uso; sem particionar o SSD | Não mexe nas partições do Dell e é fácil de apagar depois |
 | Rede                    | Rede isolada do lab, 192.168.100.0/24; Dell em 192.168.100.1; VM em 192.168.100.10; sem saída para a internet durante os testes | Separa o lab da rede de casa e impede que qualquer teste alcance terceiros |
 
-## 3. O que será instalado dentro da VM (planejado)
+## 3. O que será instalado dentro da VM
 
 | Software        | Por quê                                              | Estado    |
 |-----------------|------------------------------------------------------|-----------|
-| SSH             | Gerar log de tentativas de login para as detecções   | Planejado |
+| SSH             | Gerar log de tentativas de login para as detecções   | Instalado (OpenSSH server, ver seção 9) |
 | Agente do Wazuh | Enviar os logs da VM para o Wazuh no Dell            | Planejado |
 
-Nada disso está instalado hoje.
+O SSH já está instalado. O agente do Wazuh continua planejado.
 
 ## 4. O que NÃO entra na VM
 
@@ -56,8 +57,7 @@ Papel de cada peça:
 - **libvirt:** o gerenciador que cria, liga e desliga as VMs.
 - **virt-manager:** a tela gráfica para usar o libvirt.
 
-**Ainda não existe:** a VM vítima não foi criada e o Ubuntu Server não foi instalado nela.
-SSH e agente do Wazuh também continuam planejados.
+**Situação nesta data:** a VM ainda não existia (criada depois, ver seção 9).
 
 ## 7. ISO e definição da rede (feito em 19/12/2026)
 
@@ -67,15 +67,36 @@ SSH e agente do Wazuh também continuam planejados.
   (rede `lab-isolada`, bridge `virbr-lab`, Dell em 192.168.100.1, sem elemento forward e sem DHCP).
   Foi aplicada no libvirt em 19/12/2026 (ver seção 8).
 
-**Ainda não existe:** a VM não foi criada.
-
 ## 8. Rede aplicada no libvirt (feito em 19/12/2026)
 
 - A rede `lab-isolada` foi aplicada com `virsh net-define` e `virsh net-start`, e está ativa.
 - O auto-iniciar ficou **desligado de propósito**: o lab só liga manualmente.
 
-**Ainda não existe:** a VM vítima não foi criada.
+## 9. VM vítima criada (feito em 19/12/2026)
 
-## 9. Próxima fatia
+| Item                | Valor |
+|---------------------|-------|
+| Nome no KVM         | `vm-vitima` |
+| Rede                | `lab-isolada` |
+| Recursos            | 2 vCPU, 2048 MiB de memória, disco de 20 GiB |
+| Sistema             | Ubuntu Server 26.04.1 LTS, instalado da ISO verificada |
+| IP                  | fixo, 192.168.100.10/24 |
+| Hostname            | `vmvitima` |
+| Usuário             | `leandro` |
+| SSH                 | OpenSSH server instalado, com autenticação por senha |
 
-Criar a VM vítima na rede `lab-isolada` e instalar o Ubuntu Server.
+A senha não é registrada neste repositório.
+
+**Verificações feitas**
+- Login no console da VM: confirmado.
+- Ping do Dell para 192.168.100.10: respondeu 3/3, sem perda.
+- Tentativas de SSH do Dell foram negadas por senha e ficaram registradas no log da VM.
+  Isso já gera o tipo de log que o lab quer detectar.
+
+**Ainda não confirmado:** acesso SSH bem-sucedido do Dell para a VM.
+
+**Ainda não existe:** Wazuh no Dell e agente do Wazuh na VM.
+
+## 10. Próxima fatia
+
+Instalar o Wazuh no Dell e o agente na VM.
