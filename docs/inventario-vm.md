@@ -1,6 +1,7 @@
 # Inventário da VM vítima
 
-Documento de planejamento. Nada descrito aqui foi instalado ou criado ainda.
+Documento de planejamento. Só o KVM no Dell foi instalado (ver seção 6). A VM ainda
+**não** foi criada e o Ubuntu Server ainda **não** foi instalado nela.
 
 ## 1. Para que serve a VM vítima
 
@@ -41,6 +42,23 @@ Nada disso está instalado hoje.
 
 Como o disco é um arquivo comum, o SSD e as partições do Dell não são afetados.
 
-## 6. Próxima fatia
+## 6. KVM instalado no Dell (feito em 19/12/2026)
 
-Instalar o KVM no Dell e criar a VM.
+O KVM foi instalado no Dell (host) em 19/12/2026.
+
+- Pacotes: qemu-system-x86, libvirt-daemon-system, libvirt-clients, bridge-utils e virt-manager.
+- Versão do virsh: 12.0.0.
+- O usuário foi adicionado aos grupos libvirt e kvm.
+
+Papel de cada peça:
+
+- **KVM:** o motor de virtualização dentro do kernel do Linux.
+- **libvirt:** o gerenciador que cria, liga e desliga as VMs.
+- **virt-manager:** a tela gráfica para usar o libvirt.
+
+**Ainda não existe:** a VM vítima não foi criada e o Ubuntu Server não foi instalado nela.
+SSH e agente do Wazuh também continuam planejados.
+
+## 7. Próxima fatia
+
+Baixar a ISO oficial do Ubuntu Server LTS e criar a VM na rede isolada.
