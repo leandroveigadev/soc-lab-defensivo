@@ -42,9 +42,9 @@ A pasta `docs/` segue, como referência, a estrutura de gestão da ISO/IEC 27001
 | Função NIST CSF 2.0 | Uso neste laboratório                          | Documento                                         |
 |---------------------|------------------------------------------------|---------------------------------------------------|
 | Govern (GV)         | Regras, escopo e riscos do laboratório         | este README, [docs/registro-riscos.md](docs/registro-riscos.md) |
-| Identify (ID)       | Inventário de ativos do laboratório            | *planejado*                                       |
+| Identify (ID)       | Inventário de ativos do laboratório            | [docs/inventario-vm.md](docs/inventario-vm.md)    |
 | Protect (PR)        | Isolamento de rede, proteção de segredos       | *planejado*                                       |
-| Detect (DE)         | Coleta de logs e regras de detecção            | *planejado*                                       |
+| Detect (DE)         | Coleta de logs e regras de detecção            | [docs/wazuh-primeiro-teste.md](docs/wazuh-primeiro-teste.md) |
 | Respond (RS)        | Playbooks de resposta a incidentes simulados   | *planejado*                                       |
 | Recover (RC)        | Backup e restauração das VMs                   | *planejado*                                       |
 
@@ -59,13 +59,17 @@ O que **existe** hoje no repositório:
       verifica documentos obrigatórios, a regra "Nunca contra terceiros" e bloqueia
       arquivos de segredo versionados
 
-O que é **plano** (ainda não existe):
+No laboratório, hoje eu tenho a VM vítima numa rede isolada, o Wazuh no meu notebook
+(início manual) e o agente mandando os logs. Meu primeiro teste, três logins SSH com
+senha errada, foi detectado. Está feito e falta:
 
 - [x] Topologia da rede isolada documentada
-- [ ] Inventário de ativos (VMs, sistemas, versões)
-- [ ] VM alvo e VM de monitoramento configuradas
-- [ ] Coleta centralizada de logs (ferramenta a definir)
-- [ ] Primeiras regras de detecção, com evidência de teste
+- [x] Inventário da VM vítima ([docs/inventario-vm.md](docs/inventario-vm.md))
+- [x] VM vítima configurada, com o agente do Wazuh ativo (ID 001)
+- [x] Coleta de logs com o Wazuh 4.14.12 no meu notebook
+- [x] Primeiro teste de detecção: três logins SSH errados, regras 5760 e 2502, T1110.001
+      ([docs/wazuh-primeiro-teste.md](docs/wazuh-primeiro-teste.md))
+- [ ] Guardar a evidência do teste e escrever regra de detecção própria
 - [ ] Playbook de resposta a incidente simulado
 - [ ] Procedimento de backup e restauração do laboratório
 
