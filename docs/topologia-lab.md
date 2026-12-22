@@ -1,7 +1,8 @@
 # Topologia do laboratório
 
-Documento de planejamento. Descreve como o laboratório **será** montado. Hoje existem
-apenas o README, o registro de riscos e o CI; nada da topologia abaixo foi instalado.
+Aqui eu descrevo como o laboratório está montado. O KVM, a rede isolada, a VM vítima
+e o Wazuh já estão instalados e provados, o último em 22/12/2026. O que ainda é plano são
+as regras Sigma e os testes delas.
 
 ## 1. Objetivo
 
@@ -35,14 +36,14 @@ flowchart LR
 | README                 | Repositório Git            | Regras e escopo do laboratório                     | Existe hoje |
 | Registro de riscos     | Repositório Git            | Riscos e controles do laboratório                  | Existe hoje |
 | CI (GitHub Actions)    | GitHub                     | Verifica documentos, regra e arquivos de segredo   | Existe hoje |
-| Host Dell (Ubuntu)     | Máquina física             | Hospeda o KVM e o Wazuh                            | Planejado (configuração do lab) |
-| KVM                    | Dell                       | Virtualização da VM vítima                         | Planejado |
-| Rede isolada do lab    | KVM no Dell                | Separa o lab da rede de casa e da internet         | Planejado |
-| VM vítima              | KVM no Dell                | Alvo único das simulações; gera os logs            | Planejado |
-| Wazuh                  | Dell (host)                | Recebe logs da VM, gera alertas                    | Planejado |
+| Host Dell (Ubuntu)     | Máquina física             | Hospeda o KVM e o Wazuh                            | Existe hoje |
+| KVM                    | Dell                       | Virtualização da VM vítima                         | Instalado e provado (19/12/2026) |
+| Rede isolada do lab    | KVM no Dell                | Separa o lab da rede de casa e da internet         | Aplicada e provada (19/12/2026) |
+| VM vítima              | KVM no Dell                | Alvo único das simulações; gera os logs            | Instalada e provada (19/12/2026) |
+| Wazuh                  | Dell (host)                | Recebe logs da VM, gera alertas                    | Instalado e provado (22/12/2026): gerente 4.14.12 e agente ID 001 |
 | Regras Sigma e testes  | Repositório Git            | Detecções com evidência de teste                   | Planejado |
 
-## 4. Fluxo de um teste futuro (planejado)
+## 4. Fluxo de um teste
 
 1. Gerar um evento na VM vítima (simulação controlada).
 2. O log chega ao Wazuh no Dell.
@@ -50,6 +51,10 @@ flowchart LR
 4. Mapear o alerta para a técnica do MITRE ATT&CK.
 5. Escrever a regra Sigma correspondente, com teste.
 6. Registrar o resultado em um relatório.
+
+Os passos 1 a 4 eu já fiz no primeiro teste, com três logins SSH errados na VM. O Wazuh
+alertou com as regras 5760 e 2502, que eu mapeei para o T1110.001
+([wazuh-primeiro-teste.md](wazuh-primeiro-teste.md)). Os passos 5 e 6 ainda faltam.
 
 ## 5. Regras de isolamento
 
@@ -66,4 +71,4 @@ flowchart LR
 
 ## 7. Próxima fatia
 
-Inventário da VM: o que instalar e por quê. Será apenas documentado, sem instalar nada.
+Guardar a evidência do primeiro teste e escrever minha primeira regra Sigma, com teste.

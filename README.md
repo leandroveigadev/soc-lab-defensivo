@@ -1,3 +1,5 @@
+[![CI](https://github.com/leandroveigadev/soc-lab-defensivo/actions/workflows/ci.yml/badge.svg)](https://github.com/leandroveigadev/soc-lab-defensivo/actions/workflows/ci.yml)
+
 # SOC Lab Defensivo
 
 Laboratório pessoal de estudo em segurança defensiva (SOC / blue team): detecção,
@@ -75,4 +77,4 @@ senha errada, foi detectado. Está feito e falta:
 
 ## Licença
 
-A definir.
+MIT, em meu nome. Veja o arquivo [LICENSE](LICENSE).
