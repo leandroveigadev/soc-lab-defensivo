@@ -1,34 +1,29 @@
 # CLAUDE.md
 
-Regras permanentes deste repositório. Valem para todo trabalho feito aqui.
+Regras de trabalho deste repositório.
 
-## Documentação
+## Branch e Pull Request
 
-- Escrevo em primeira pessoa, como eu falando com quem lê. Simples e direto.
-- Nada de terceira pessoa e nada de texto com cara de instrução de IA.
-- Só registro o que eu fiz e provei. Não invento detalhe, número nem resultado.
+- Todo trabalho sai de uma branch nova, criada a partir da `main` atualizada.
+- Toda mudança entra por Pull Request, com título simples e direto.
+- Commits só no nome de quem contribui, sem linha de coautoria.
+- O merge só acontece depois da revisão e aprovação do responsável.
 
-## Títulos
+## Testes
 
-- Títulos de documento, commit e Pull Request são simples e diretos, como uma pessoa escreve.
+- Todo teste roda na rede isolada do lab, sem rota para a internet nem para a rede local.
+- Ataque simulado só contra a VM do próprio lab.
+- O gerente do Wazuh tem início manual.
+- Só registro o que foi executado e comprovado.
 
-## Git
-
-- Commits sem linha de coautoria de IA. Só eu como contribuidor.
-- Todo trabalho vai em branch nova a partir da `main` atualizada, com Pull Request.
-- Merge só com a minha aprovação. Eu reviso e aprovo. Nunca fazer merge.
-
-## Laboratório
-
-- O lab é isolado. Todo teste roda na rede isolada, sem rota para a internet nem para a rede de casa.
-- Ataque simulado só na minha VM. Nunca contra terceiros.
-- O gerente do Wazuh tem início manual. Não ligar sozinho.
-
-## Segredos e dados
+## Segurança
 
 - Nenhum segredo no repositório: senha, token, chave, `.env`, `.key`, `.pem`.
 - Nenhum dado real, pessoal ou de outra organização. Logs e eventos são sintéticos.
+- Só ferramentas gratuitas e de código aberto, baixadas de fonte oficial.
 
-## Custo
+## Documentação
 
-- Custo zero. Só ferramenta gratuita e de código aberto, baixada de fonte oficial.
+- Texto simples e direto, em primeira pessoa.
+- Sem detalhe, número ou resultado inventado.
+- Títulos de documento, commit e Pull Request seguem o mesmo estilo.
