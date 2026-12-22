@@ -1,8 +1,8 @@
 # Inventário da VM vítima
 
 Documento de inventário. Já existem: KVM no Dell (seção 6), rede isolada aplicada
-(seção 8) e a VM vítima criada, com Ubuntu Server e OpenSSH instalados (seção 9).
-O agente do Wazuh e o próprio Wazuh **ainda não** foram instalados.
+(seção 8), a VM vítima criada, com Ubuntu Server e OpenSSH instalados (seção 9), e o
+agente do Wazuh instalado na VM, com o gerente rodando no meu notebook (seção 10).
 
 ## 1. Para que serve a VM vítima
 
@@ -25,9 +25,9 @@ O agente do Wazuh e o próprio Wazuh **ainda não** foram instalados.
 | Software        | Por quê                                              | Estado    |
 |-----------------|------------------------------------------------------|-----------|
 | SSH             | Gerar log de tentativas de login para as detecções   | Instalado (OpenSSH server, ver seção 9) |
-| Agente do Wazuh | Enviar os logs da VM para o Wazuh no Dell            | Planejado |
+| Agente do Wazuh | Enviar os logs da VM para o Wazuh no Dell            | Instalado, ativo, ID 001 (ver seção 10) |
 
-O SSH já está instalado. O agente do Wazuh continua planejado.
+O SSH e o agente do Wazuh já estão instalados.
 
 ## 4. O que NÃO entra na VM
 
@@ -95,8 +95,17 @@ A senha não é registrada neste repositório.
 
 **Ainda não confirmado:** acesso SSH bem-sucedido do Dell para a VM.
 
-**Ainda não existe:** Wazuh no Dell e agente do Wazuh na VM.
+## 10. Wazuh e agente instalados (feito em 22/12/2026)
 
-## 10. Próxima fatia
+- **Gerente do Wazuh:** versão 4.14.12, no meu notebook, fora da VM. O início é manual,
+  não liga sozinho.
+- **Agente do Wazuh:** instalado na VM vítima. Como a VM não tem internet, levei o pacote
+  oficial do notebook para a VM por cópia segura (`scp`).
+- **Estado do agente:** ativo, ID 001.
+- **Primeiro teste:** três tentativas de login SSH com senha errada, só na minha VM.
+  O Wazuh detectou com as regras 5760 e 2502. Detalhes em
+  [wazuh-primeiro-teste.md](wazuh-primeiro-teste.md).
 
-Instalar o Wazuh no Dell e o agente na VM.
+## 11. Próxima fatia
+
+Guardar a evidência do teste e escrever uma regra de detecção minha.
